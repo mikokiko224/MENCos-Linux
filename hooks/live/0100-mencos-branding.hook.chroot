@@ -1,0 +1,9 @@
+#!/bin/sh
+if [ -f /etc/calamares/branding/debian/branding.desc ]; then
+    sed -i 's/Debian GNU\/Linux/MENCos/g; s/Debian/MENCos/g; s/13 (trixie)/1.0/g' /etc/calamares/branding/debian/branding.desc
+fi
+if [ -f /usr/share/applications/install-debian.desktop ]; then
+    sed -i 's/Install Debian/Zainstaluj MENCos/g; s/Icon=.*/Icon=\/usr\/share\/pixmaps\/mencos-installer.png/g' /usr/share/applications/install-debian.desktop
+fi
+rm -f /usr/share/images/desktop-base/default
+cp /usr/share/pixmaps/mencos-wallpaper.png /usr/share/images/desktop-base/default

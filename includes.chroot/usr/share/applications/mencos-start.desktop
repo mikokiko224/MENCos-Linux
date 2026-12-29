@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Menu MENCos
+Exec=/usr/local/bin/mencos-menu-toggle.sh
+Icon=/usr/share/pixmaps/mencos-banana-closed.png
+Terminal=false

@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+import os, subprocess
+
+ZADANIA = [
+    ("Zadanie 1: Konto administratora (useradd + sudo)", "Utworz uzytkownika 'egzamin' i dodaj go do grupy 'sudo'.", lambda: "sudo" in subprocess.run(["id", "-nG", "egzamin"], capture_output=True, text=True).stdout.split()),
+    ("Zadanie 2: Uprawnienia do /opt/serwer (chmod 750)", "Utworz /opt/serwer i ustaw uprawnienia 750.", lambda: os.path.exists("/opt/serwer") and oct(os.stat("/opt/serwer").st_mode)[-3:] == "750"),
+    ("Zadanie 3: Zapora UFW (port 22/tcp)", "Zezwol na ruch przychodzacy 22/tcp w UFW.", lambda: "22/tcp" in subprocess.run(["sudo", "ufw", "status"], capture_output=True, text=True).stdout),
+    ("Zadanie 4: Grupa 'sieciowcy' (groupadd)", "Utworz grupe 'sieciowcy' i dodaj do niej 'egzamin'.", lambda: "sieciowcy" in subprocess.run(["id", "-nG", "egzamin"], capture_output=True, text=True).stdout.split()),
+    ("Zadanie 5: Zmiana wlasciciela (chown)", "Utworz /opt/serwer/raport.txt i ustaw wlasciciela egzamin:sieciowcy.", lambda: os.path.exists("/opt/serwer/raport.txt") and subprocess.run(["stat", "-c", "%U:%G", "/opt/serwer/raport.txt"], capture_output=True, text=True).stdout.strip() == "egzamin:sieciowcy"),
+    ("Zadanie 6: Dowiazanie symboliczne (ln -s)", "Utworz dowiazanie /opt/raport-link -> /opt/serwer/raport.txt.", lambda: os.path.islink("/opt/raport-link") and os.readlink("/opt/raport-link") == "/opt/serwer/raport.txt"),
+    ("Zadanie 7: Archiwum tar.gz", "Spakuj /etc/ssh do /tmp/ssh-backup.tar.gz.", lambda: os.path.exists("/tmp/ssh-backup.tar.gz") and os.path.getsize("/tmp/ssh-backup.tar.gz") > 100),
+    ("Zadanie 8: Przekierowanie wyjscia", "Zapisz wynik 'ip -br a' do /tmp/interfejsy.txt.", lambda: os.path.exists("/tmp/interfejsy.txt") and "lo" in open("/tmp/interfejsy.txt", errors="ignore").read()),
+    ("Zadanie 9: Harmonogram CRON", "Utworz /etc/cron.d/mencos-backup z wpisem 30 2 * * *.", lambda: os.path.exists("/etc/cron.d/mencos-backup") and "30 2" in open("/etc/cron.d/mencos-backup", errors="ignore").read()),
+    ("Zadanie 10: Filtrowanie grep", "Zapisz linie z 'root' z /etc/passwd do /tmp/wynik-root.txt.", lambda: os.path.exists("/tmp/wynik-root.txt") and "root:x:0:0:" in open("/tmp/wynik-root.txt", errors="ignore").read())
+]
+
+while True:
+    os.system("clear")
+    zal = sum(1 for _, _, fn in ZADANIA if fn())
+    print(f"=== MENCos 1.0 - Trener INF.02 [Wynik: {zal}/{len(ZADANIA)}] ===")
+    for i, (tytul, _, fn) in enumerate(ZADANIA, 1):
+        print(f"{i:2d}. {'[ZALICZONE]   ' if fn() else '[DO WYKONANIA]'} | {tytul}")
+    w = input("\nNumer zadania (1-10), 's' odswiez, 'q' wyjdz: ").strip().lower()
+    if w == "q": break
+    if w.isdigit() and 1 <= int(w) <= len(ZADANIA):
+        print(f"\n{ZADANIA[int(w)-1][0]}\n{ZADANIA[int(w)-1][1]}\n(Gotowe komendy w pliku Instrukcja-INF02.txt na pulpicie)")
+        input("Enter aby wrocic...")

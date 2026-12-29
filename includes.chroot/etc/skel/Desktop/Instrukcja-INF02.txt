@@ -1,0 +1,11 @@
+=== MENCos 1.0 - SCIAGA INF.02 ===
+1. sudo useradd -m -s /bin/bash egzamin && sudo usermod -aG sudo egzamin
+2. sudo mkdir -p /opt/serwer && sudo chmod 750 /opt/serwer
+3. sudo ufw allow 22/tcp
+4. sudo groupadd sieciowcy && sudo usermod -aG sieciowcy egzamin
+5. sudo touch /opt/serwer/raport.txt && sudo chown egzamin:sieciowcy /opt/serwer/raport.txt
+6. sudo ln -s /opt/serwer/raport.txt /opt/raport-link
+7. sudo tar -czf /tmp/ssh-backup.tar.gz /etc/ssh
+8. ip -br a > /tmp/interfejsy.txt
+9. echo '30 2 * * * root /usr/local/bin/mencos-check' | sudo tee /etc/cron.d/mencos-backup
+10. grep 'root' /etc/passwd > /tmp/wynik-root.txt

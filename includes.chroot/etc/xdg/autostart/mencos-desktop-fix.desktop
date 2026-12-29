@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=MENCos Desktop Polish
+Exec=/usr/local/bin/mencos-live-polish.sh
+OnlyShowIn=XFCE;

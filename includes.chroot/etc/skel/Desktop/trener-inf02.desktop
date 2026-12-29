@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Trener INF.02 (MENCos Lab)
+Comment=Interaktywne zadania egzaminacyjne z Linuxa
+Exec=xfce4-terminal -e "mencos-lab"
+Icon=utilities-terminal
+Terminal=false

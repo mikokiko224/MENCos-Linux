@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+
+# 1. Podmiana tapety pulpitu XFCE (wszystkie domyslne sciezki Debiana 13)
+rm -f /usr/share/images/desktop-base/default
+cp /usr/share/pixmaps/mencos-wallpaper.png /usr/share/images/desktop-base/default
+cp /usr/share/pixmaps/mencos-wallpaper.png /usr/share/backgrounds/xfce/xfce-stripes.png
+cp /usr/share/pixmaps/mencos-wallpaper.png /usr/share/backgrounds/xfce/xfce-verticals.png
+
+# 2. Podmiana napisow w instalatorze Calamares na MENCos 1.0
+if [ -f /etc/calamares/branding/debian/branding.desc ]; then
+    sed -i 's#Debian GNU/Linux#MENCos#g; s#Debian#MENCos#g; s#13 (trixie)#1.0#g' /etc/calamares/branding/debian/branding.desc
+fi
+
+# 3. Podmiana skrotu i ikony instalatora na pulpicie Live
+for f in /usr/share/applications/install-debian.desktop /etc/skel/Desktop/install-debian.desktop; do
+    if [ -f "$f" ]; then
+        sed -i 's#Install Debian#Zainstaluj MENCos#g; s#Icon=.*#Icon=/usr/share/pixmaps/mencos-installer.png#g' "$f"
+    fi
+done
